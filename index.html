@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boltron ECOM — Electronics</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* smooth scroll for anchor links */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* simple styling for extra sections */
+      .legal-section {
+        padding: 40px 16px;
+        background: #020617;
+        color: #e5e7eb;
+      }
+
+      .legal-section h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .legal-section p {
+        max-width: 720px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #cbd5f5;
+      }
+
+      .contact-section {
+        padding: 40px 16px;
+        background: #0b1120;
+        color: #e5e7eb;
+      }
+
+      .contact-section h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .contact-section p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #cbd5f5;
+      }
+
+      .contact-section a {
+        color: #38bdf8;
+        text-decoration: none;
+      }
+
+      .contact-section a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">Boltron <span>ECOM</span></div>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#top">Home</a>
+        <a href="#product-grid">Products</a>
+        <a href="#flash-sale">Deals</a>
+        <a href="#about-section">About</a>
+        <a href="#contact-section">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <!-- Cart button opens cart.html -->
+        <button class="cart-btn" onclick="window.location.href = 'cart.html'">
+          🛒 Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <!-- Customer Login page -->
+        <a href="customer-login.html" class="login-btn"> Login </a>
+      </div>
+
+      <!-- Hamburger for mobile -->
+      <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-tag">🇮🇳 Made in Tamil Nadu · Trusted Across India</div>
+        <h1>Top Electronics,<br /><span>Best Prices.</span></h1>
+        <p>Turning rural hands into global brands — Boltron ECOM</p>
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search mobiles, laptops, accessories..."
+            oninput="filterProducts()"
+          />
+          <button onclick="filterProducts()">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-icon">🚚</div>
+        <div>
+          <div class="stat-val">Free Delivery</div>
+          <div class="stat-label">On orders above ₹499</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🔁</div>
+        <div>
+          <div class="stat-val">Easy Returns</div>
+          <div class="stat-label">7-day return policy</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🔒</div>
+        <div>
+          <div class="stat-val">Secure Payment</div>
+          <div class="stat-label">UPI, Cards, Net Banking</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🛠️</div>
+        <div>
+          <div class="stat-val">1 Year Warranty</div>
+          <div class="stat-label">On all electronics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories-wrap">
+      <div class="section-label">Browse by category</div>
+      <div class="cat-pills">
+        <div class="cat-pill active" onclick="filterByCategory('all', this)">
+          All
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('mobile', this)">
+          📱 Mobiles
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('laptop', this)">
+          💻 Laptops
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('audio', this)">
+          🎧 Audio
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('watch', this)">
+          ⌚ Smart Watches
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('camera', this)">
+          📷 Cameras
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('accessory', this)">
+          🔌 Accessories
+        </div>
+        <div class="cat-pill" onclick="filterByCategory('tablet', this)">
+          📱 Tablets
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Featured Products</div>
+        <a class="see-all" href="#product-grid">See all →</a>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- BANNER -->
+    <div class="banner-wrap" id="flash-sale">
+      <div class="banner">
+        <div>
+          <h2>Flash Sale — Up to 40% Off!</h2>
+          <p>Limited time deals on top electronics. Don't miss out!</p>
+        </div>
+        <button class="banner-btn" onclick="showToast('Flash Sale loaded!')">
+          Shop Now
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://ruralboltron.com" target="_blank" rel="noreferrer">
+        Main Site
+      </a>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <div class="footer-logo">Boltron <span>ECOM</span></div>
+        <div style="font-size: 12px; margin-top: 6px; color: #378add">
+          Tamil Nadu, India ·
+          <a
+            href="mailto:boltronenterprisesindia@gmail.com"
+            style="color: inherit; text-decoration: underline"
+          >
+            boltronenterprisesindia@gmail.com
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy-section">Privacy Policy</a>
+        <a href="#terms-section">Terms</a>
+        <a href="#contact-section">Contact</a>
+        <a href="https://ruralboltron.com" target="_blank" rel="noreferrer">
+          Main Site
+        </a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Boltron Enterprises. All rights reserved.
+      </div>
+      <!-- Small Admin Login link -->
+      <div style="font-size: 11px; color: #6b7280; margin-top: 4px">
+        <a
+          href="admin-login.html"
+          style="color: inherit; text-decoration: none"
+        >
+          Admin Login
+        </a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      function toggleMenu() {
+        const navLinks = document.getElementById("nav-links");
+        if (!navLinks) return;
+        navLinks.classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>

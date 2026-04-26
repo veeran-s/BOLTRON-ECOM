@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boltron ECOM — Admin Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #042c53;
+        --blue-mid: #185fa5;
+        --blue-light: #e6f1fb;
+        --orange: #d85a30;
+        --bg: #f5f7fb;
+        --text: #111827;
+        --text-muted: #6b7280;
+        --border: rgba(15, 23, 42, 0.08);
+        --card-bg: #ffffff;
+        --shadow-soft: 0 2px 14px rgba(15, 23, 42, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        background: #020617;
+        color: #e5e7eb;
+        padding: 20px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sb-logo {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #e5e7eb;
+        letter-spacing: -0.3px;
+      }
+
+      .sb-logo span {
+        color: var(--orange);
+      }
+
+      .sb-section-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        color: #6b7280;
+        margin-bottom: 8px;
+      }
+
+      .sb-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .sb-link {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #e5e7eb;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background 0.16s, color 0.16s;
+      }
+
+      .sb-link span.icon {
+        font-size: 16px;
+      }
+
+      .sb-link.active {
+        background: rgba(24, 95, 165, 0.25);
+        color: #ffffff;
+      }
+
+      .sb-link:hover {
+        background: rgba(24, 95, 165, 0.18);
+      }
+
+      .sb-bottom {
+        margin-top: auto;
+        font-size: 12px;
+        color: #6b7280;
+      }
+
+      /* MAIN AREA */
+      .main {
+        padding: 18px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .top-title {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .top-title h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .top-title span {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn-outline,
+      .btn-primary {
+        border-radius: 999px;
+        font-size: 13px;
+        padding: 7px 14px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .btn-outline {
+        color: var(--text-muted);
+      }
+
+      .btn-outline:hover {
+        background: rgba(15, 23, 42, 0.03);
+      }
+
+      .btn-primary {
+        background: var(--blue-mid);
+        color: #ffffff;
+        border-color: var(--blue-mid);
+      }
+
+      .btn-primary:hover {
+        background: var(--blue-deep);
+      }
+
+      /* STATS CARDS */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .card-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      .card-value {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .card-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .card-pill {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--blue-light);
+        color: var(--blue-mid);
+      }
+
+      /* TABLE SECTION */
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 4px;
+        margin-bottom: 8px;
+      }
+
+      .section-header h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .section-header span {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .table-wrap {
+        background: var(--card-bg);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      thead {
+        background: #f9fafb;
+      }
+
+      th,
+      td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+      }
+
+      th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-muted);
+      }
+
+      tbody tr:hover {
+        background: #f9fafb;
+      }
+
+      .badge-pill {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+      }
+
+      .badge-offer {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .badge-new {
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+
+      .badge-hot {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .badge-trend {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .status-pill {
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        background: #ecfdf5;
+        color: #166534;
+      }
+
+      .admin-delete-btn {
+        border: none;
+        background: transparent;
+        color: #dc2626;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .admin-delete-btn:hover {
+        text-decoration: underline;
+      }
+
+      /* MODAL */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+      }
+
+      .modal-backdrop.show {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+        overflow: hidden;
+      }
+
+      .modal-header {
+        padding: 12px 16px 10px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .modal-header h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .modal-close {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .modal-body {
+        padding: 14px 16px 6px;
+      }
+
+      .field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 3px;
+        color: var(--text-muted);
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 8px 9px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        font-size: 13px;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--blue-mid);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15);
+      }
+
+      .field-inline {
+        display: flex;
+        gap: 10px;
+      }
+
+      .modal-footer {
+        padding: 10px 16px 12px;
+        border-top: 1px solid rgba(15, 23, 42, 0.06);
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .modal-error {
+        min-height: 16px;
+        font-size: 11px;
+        color: #b91c1c;
+        margin-top: 2px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .main {
+          padding: 14px 12px 18px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .modal-card {
+          max-width: 95%;
+        }
+
+        .field-inline {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sb-logo">Boltron <span>Admin</span></div>
+
+        <div>
+          <div class="sb-section-label">Main</div>
+          <div class="sb-menu">
+            <a class="sb-link active">
+              <span class="icon">📊</span>
+              Overview
+            </a>
+            <a class="sb-link">
+              <span class="icon">📦</span>
+              Products
+            </a>
+            <a class="sb-link">
+              <span class="icon">🧾</span>
+              Orders
+            </a>
+            <a class="sb-link">
+              <span class="icon">👥</span>
+              Customers
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sb-section-label">Settings</div>
+          <div class="sb-menu">
+            <a class="sb-link">
+              <span class="icon">⚙️</span>
+              General
+            </a>
+            <a class="sb-link">
+              <span class="icon">🔐</span>
+              Admins
+            </a>
+          </div>
+        </div>
+
+        <div class="sb-bottom">
+          <div style="font-size: 11px; margin-bottom: 4px">Logged in as:</div>
+          <div style="font-size: 13px; font-weight: 500">
+            Veera · Super Admin
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <!-- TOPBAR -->
+        <div class="topbar">
+          <div class="top-title">
+            <h1>Dashboard Overview</h1>
+            <span>High‑level view of products and orders</span>
+          </div>
+          <div class="top-actions">
+            <button
+              class="btn-outline"
+              onclick="window.location.href = 'index.html'"
+            >
+              ⬅ Back to Store
+            </button>
+            <button class="btn-primary" onclick="openAddProduct()">
+              + Add Product
+            </button>
+          </div>
+        </div>
+
+        <!-- STATS CARDS (static demo) -->
+        <section class="cards">
+          <article class="card">
+            <div>
+              <div class="card-label">Total Products</div>
+              <div class="card-value" id="stat-total-products">0</div>
+              <div class="card-sub">From your local stock list</div>
+            </div>
+            <div class="card-pill">Local demo data</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-label">Categories</div>
+              <div class="card-value" id="stat-categories">0</div>
+              <div class="card-sub">Unique categories in products</div>
+            </div>
+            <div class="card-pill">Auto calculated</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-label">Today’s Orders</div>
+              <div class="card-value">18</div>
+              <div class="card-sub">Demo data for UI only</div>
+            </div>
+            <div class="card-pill" style="background:#dcfce7; color:#166534">
+              +12% vs yesterday
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-label">Pending Shipments</div>
+              <div class="card-value">5</div>
+              <div class="card-sub">To be dispatched</div>
+            </div>
+            <div class="card-pill" style="background:#fee2e2; color:#b91c1c">
+              Action required
+            </div>
+          </article>
+        </section>
+
+        <!-- PRODUCTS TABLE -->
+        <section>
+          <div class="section-header">
+            <div>
+              <h2>Product Catalogue</h2>
+              <span>Products stored in local admin stock</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Badge</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-body">
+                <!-- rows will be rendered by admin-dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ADD PRODUCT MODAL -->
+        <div class="modal-backdrop" id="modal-backdrop">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h3>Add New Product</h3>
+              <button class="modal-close" onclick="closeAddProduct()">✕</button>
+            </div>
+
+            <form id="add-product-form" onsubmit="handleAddProduct(event)">
+              <div class="modal-body">
+                <div class="field">
+                  <label for="p-name">Product name</label>
+                  <input
+                    type="text"
+                    id="p-name"
+                    placeholder="Ex: Bluetooth Speaker X1"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="p-cat">Category</label>
+                  <select id="p-cat">
+                    <option value="Mobile">Mobile</option>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Watch">Watch</option>
+                    <option value="Camera">Camera</option>
+                    <option value="Accessory">Accessory</option>
+                    <option value="Tablet">Tablet</option>
+                  </select>
+                </div>
+
+                <div class="field-inline">
+                  <div class="field">
+                    <label for="p-price">Price (₹)</label>
+                    <input
+                      type="number"
+                      id="p-price"
+                      min="1"
+                      placeholder="1999"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="p-badge">Badge</label>
+                    <select id="p-badge">
+                      <option value="offer">Offer</option>
+                      <option value="new">New</option>
+                      <option value="hot">Hot</option>
+                      <option value="trend">Trend</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="p-badge-text">Badge text</label>
+                  <input
+                    type="text"
+                    id="p-badge-text"
+                    placeholder="Ex: 15% off / New / Trending"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="p-status">Status</label>
+                  <select id="p-status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div id="modal-error" class="modal-error"></div>
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn-outline"
+                  onclick="closeAddProduct()"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="btn-primary">Save Product</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boltron ECOM — Cart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #042c53;
+        --blue-mid: #185fa5;
+        --blue-light: #e6f1fb;
+        --orange: #d85a30;
+        --bg: #f5f7fb;
+        --text: #111827;
+        --text-muted: #6b7280;
+        --border: rgba(15, 23, 42, 0.08);
+        --card-bg: #ffffff;
+        --shadow-soft: 0 2px 14px rgba(15, 23, 42, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .page {
+        min-height: 100vh;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 18px 12px 28px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+
+      .logo span {
+        color: var(--orange);
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn-outline,
+      .btn-primary {
+        border-radius: 999px;
+        font-size: 13px;
+        padding: 7px 14px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .btn-outline {
+        color: var(--text-muted);
+      }
+
+      .btn-outline:hover {
+        background: rgba(15, 23, 42, 0.03);
+      }
+
+      .btn-primary {
+        background: var(--blue-mid);
+        color: #ffffff;
+        border-color: var(--blue-mid);
+      }
+
+      .btn-primary:hover {
+        background: var(--blue-deep);
+      }
+
+      .heading {
+        margin-bottom: 14px;
+      }
+
+      .heading h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .heading span {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        padding: 14px 16px;
+      }
+
+      .cart-empty {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 24px 0;
+      }
+
+      .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cart-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+      }
+
+      .cart-main {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .cart-name {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .cart-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .cart-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+      }
+
+      .cart-price {
+        font-size: 14px;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .summary-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .summary-line span.key {
+        color: var(--text-muted);
+      }
+
+      .summary-total {
+        border-top: 1px dashed rgba(15, 23, 42, 0.1);
+        margin-top: 8px;
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* Qty + Remove controls */
+      .qty-controls {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        overflow: hidden;
+      }
+
+      .qty-btn {
+        width: 24px;
+        height: 24px;
+        border: none;
+        background: #f3f4f6;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .qty-btn:hover {
+        background: #e5e7eb;
+      }
+
+      .qty-value {
+        min-width: 26px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      .cart-remove-btn {
+        border: none;
+        background: transparent;
+        color: #dc2626;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .cart-remove-btn:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 720px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="logo">Boltron <span>Store</span></div>
+        <div class="top-actions">
+          <button
+            class="btn-outline"
+            onclick="window.location.href = 'index.html'"
+          >
+            ⬅ Back to Store
+          </button>
+        </div>
+      </header>
+
+      <section class="heading">
+        <h1>Your Cart</h1>
+        <span>Items you have added from the store</span>
+      </section>
+
+      <section class="layout">
+        <!-- LEFT: ITEMS -->
+        <article class="card">
+          <div id="cart-items-container">
+            <!-- JS will render items here -->
+          </div>
+        </article>
+
+        <!-- RIGHT: SUMMARY -->
+        <aside class="card">
+          <div class="summary-label">Order Summary</div>
+          <div class="summary-line">
+            <span class="key">Items</span>
+            <span id="summary-items">0</span>
+          </div>
+          <div class="summary-line">
+            <span class="key">Subtotal</span>
+            <span id="summary-subtotal">₹0</span>
+          </div>
+          <div class="summary-line">
+            <span class="key">Delivery</span>
+            <span>₹0 (Demo)</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">₹0</span>
+          </div>
+          <button
+            class="btn-primary"
+            style="margin-top: 12px; width: 100%"
+            onclick="alert('Checkout flow coming soon (demo).')"
+          >
+            Proceed to Checkout
+          </button>
+        </aside>
+      </section>
+    </div>
+
+    <script>
+      // --- Cart helpers ---
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem("boltronCart");
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("boltronCart", JSON.stringify(cart));
+      }
+
+      function formatINR(amount) {
+        return "₹" + amount.toLocaleString("en-IN");
+      }
+
+      // Badge on navbar (home page etc.)
+      function updateCartCountBadge() {
+        const badge = document.getElementById("cart-count");
+        if (!badge) return;
+        const cart = loadCart();
+        const totalQty = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
+        badge.textContent = totalQty;
+      }
+
+      // --- Render cart page ---
+      function renderCartPage() {
+        const container = document.getElementById("cart-items-container");
+        const itemsSpan = document.getElementById("summary-items");
+        const subtotalSpan = document.getElementById("summary-subtotal");
+        const totalSpan = document.getElementById("summary-total");
+
+        const cart = loadCart();
+
+        if (!cart.length) {
+          container.innerHTML =
+            '<div class="cart-empty">Your cart is empty. Add some products from the store.</div>';
+          itemsSpan.textContent = "0";
+          subtotalSpan.textContent = "₹0";
+          totalSpan.textContent = "₹0";
+          return;
+        }
+
+        let subtotal = 0;
+        const rows = cart
+          .map((item, index) => {
+            const lineTotal = item.price * item.qty;
+            subtotal += lineTotal;
+            const meta =
+              "Qty: " + item.qty + " × " + formatINR(item.price);
+
+            return `
+              <div class="cart-row">
+                <div class="cart-main">
+                  <div class="cart-name">${item.name}</div>
+                  <div class="cart-meta">${meta}</div>
+                </div>
+                <div class="cart-right">
+                  <div class="cart-price">${formatINR(lineTotal)}</div>
+                  <div class="qty-controls" data-index="${index}">
+                    <button class="qty-btn qty-minus" type="button">-</button>
+                    <span class="qty-value">${item.qty}</span>
+                    <button class="qty-btn qty-plus" type="button">+</button>
+                  </div>
+                  <button
+                    class="cart-remove-btn"
+                    type="button"
+                    data-index="${index}"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = '<div class="cart-items">' + rows + "</div>";
+
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        itemsSpan.textContent = totalItems;
+        subtotalSpan.textContent = formatINR(subtotal);
+        totalSpan.textContent = formatINR(subtotal);
+      }
+
+      // --- Qty + / − / Remove events ---
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+
+        // plus / minus
+        if (
+          target.classList.contains("qty-plus") ||
+          target.classList.contains("qty-minus")
+        ) {
+          const controls = target.closest(".qty-controls");
+          if (!controls) return;
+
+          const index = parseInt(
+            controls.getAttribute("data-index"),
+            10
+          );
+          if (isNaN(index)) return;
+
+          const cart = loadCart();
+          const item = cart[index];
+          if (!item) return;
+
+          if (target.classList.contains("qty-plus")) {
+            item.qty += 1;
+          } else {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              // qty == 1 & minus → remove
+              cart.splice(index, 1);
+            }
+          }
+
+          saveCart(cart);
+          renderCartPage();
+          updateCartCountBadge();
+        }
+
+        // remove button  (FIX: correct class name)
+        if (target.classList.contains("cart-remove-btn")) {
+          const index = parseInt(target.getAttribute("data-index"), 10);
+          if (isNaN(index)) return;
+
+          const cart = loadCart();
+          cart.splice(index, 1);
+          saveCart(cart);
+          renderCartPage();
+          updateCartCountBadge();
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderCartPage();
+      });
+    </script>
+  </body>
+</html>
